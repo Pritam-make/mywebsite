@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Website</title>
+
+<style>
+body {
+    margin: 4;
+    font-family: Arial, sans-serif;
+    background: cyan;
+}
+
+/* Header */
+header {
+    background: red;
+    color: white;
+    padding: 25px;
+    text-align: Center;
+    font-size: 54px;
+    font-weight: bold;
+}
+
+/* Main Layout */
+.container {
+    max-width: 1800px;
+    margin: auto;
+    padding: 45px;
+}
+
+/* Post Form */
+.post-form {
+    background: pink;
+    padding: 55px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+}
+
+.post-form textarea,
+.post-form input {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 2;
+}
+
+.post-form button {
+    background: red;
+    color: White;
+    border: 2;
+    padding: 20px;
+    cursor: pointer;
+}
+
+/* Post Card */
+.post {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.post img,
+.post video {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.post h3 {
+    margin: 0;
+}
+
+/* Comment Section */
+.comment-box {
+    margin-top: 10px;
+}
+
+.comment-box input {
+    width: 80%;
+    padding: 8px;
+}
+
+.comment-box button {
+    padding: 8px;
+    background: #0079d3;
+    color: white;
+    border: none;
+}
+
+.comment {
+    background: #f6f7f8;
+    padding: 5px;
+    margin: 5px 0;
+    border-radius: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    Kuch Kar LALA 
+</header>
+
+<div class="container">
+
+    <!-- Post Form -->
+    <div class="post-form">
+        <h3>Create Post</h3>
+
+        <textarea id="postText" placeholder="Kiba ata Likh Kla...."></textarea>
+
+        <input type="file" id="postFile" accept="image/*,video/*">
+
+        <button onclick="addPost()">Post</button>
+    </div>
+
+    <!-- Posts Area -->
+    <div id="posts"></div>
+
+</div>
+
+<script>
+
+function addPost() {
+
+    let text = document.getElementById("postText").value;
+    let file = document.getElementById("postFile").files[0];
+
+    if(text === "" && !file){
+        alert("Write something or upload a file!");
+        return;
+    }
+
+    let postDiv = document.createElement("div");
+    postDiv.className = "post";
+
+    let content = "<h3>User Post</h3>";
+    content += "<p>" + text + "</p>";
+
+    if(file){
+
+        let url = URL.createObjectURL(file);
+
+        if(file.type.startsWith("image")){
+            content += `<img src="${url}">`;
+        }
+
+        if(file.type.startsWith("video")){
+            content += `<video controls src="${url}"></video>`;
+        }
+    }
+
+    content += `
+    <div class="comment-box">
+        <input type="text" placeholder="Write comment...">
+        <button onclick="addComment(this)">Comment</button>
+        <div class="comments"></div>
+    </div>
+    `;
+
+    postDiv.innerHTML = content;
+
+    document.getElementById("posts").prepend(postDiv);
+
+    document.getElementById("postText").value = "";
+    document.getElementById("postFile").value = "";
+}
+
+
+function addComment(btn){
+
+    let input = btn.previousElementSibling;
+    let commentText = input.value;
+
+    if(commentText === ""){
+        return;
+    }
+
+    let commentDiv = document.createElement("div");
+    commentDiv.className = "comment";
+    commentDiv.textContent = commentText;
+
+    btn.nextElementSibling.appendChild(commentDiv);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
